@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amal - Donner du sang | sauver des vies</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe Print', 'Comic Sans MS', cursive;
+            background: linear-gradient(135deg, #f5d7db 0%, #f0c5ca 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            max-width: 1200px;
+        }
+
+        h1 {
+            font-size: 120px;
+            color: #8b1a1a;
+            font-weight: 400;
+            letter-spacing: 5px;
+            margin-bottom: 80px;
+            font-family: 'Segoe Print', 'Comic Sans MS', cursive;
+            text-shadow:
+                3px 3px 6px rgba(139, 26, 26, 0.4),
+                -1px -1px 3px rgba(139, 26, 26, 0.3);
+            position: relative;
+            display: inline-block;
+            filter: url(#blood-texture);
+        }
+
+        .title-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 40px;
+        }
+
+        .letter {
+            display: inline-block;
+            position: relative;
+            filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.3));
+        }
+
+        /* Coulures de sang sous chaque lettre */
+        .letter::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 0;
+            background: linear-gradient(to bottom,
+                    #8b1a1a 0%,
+                    #8b1a1a 60%,
+                    rgba(139, 26, 26, 0.7) 80%,
+                    rgba(139, 26, 26, 0) 100%);
+            animation: letterDrip 4s ease-in-out infinite;
+            border-radius: 0 0 50% 50%;
+        }
+
+        .letter:nth-child(1)::after {
+            animation-delay: 0s;
+            left: 60%;
+        }
+
+        .letter:nth-child(2)::after {
+            animation-delay: 1s;
+            left: 40%;
+        }
+
+        .letter:nth-child(3)::after {
+            animation-delay: 2s;
+            left: 55%;
+        }
+
+        .letter:nth-child(4)::after {
+            animation-delay: 3s;
+            left: 50%;
+        }
+
+        @keyframes letterDrip {
+            0% {
+                height: 0;
+                opacity: 1;
+            }
+
+            50% {
+                height: 45px;
+                opacity: 0.9;
+            }
+
+            100% {
+                height: 60px;
+                opacity: 0.7;
+            }
+        }
+
+        /* Gouttes qui tombent */
+        .drop {
+            position: absolute;
+            width: 5px;
+            height: 8px;
+            background: #8b1a1a;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: dropFall 4s ease-in infinite;
+            opacity: 0;
+        }
+
+        .letter:nth-child(1) .drop {
+            left: 60%;
+            top: 100%;
+            animation-delay: 2.5s;
+        }
+
+        .letter:nth-child(2) .drop {
+            left: 40%;
+            top: 100%;
+            animation-delay: 3.5s;
+        }
+
+        .letter:nth-child(3) .drop {
+            left: 55%;
+            top: 100%;
+            animation-delay: 0.5s;
+        }
+
+        .letter:nth-child(4) .drop {
+            left: 50%;
+            top: 100%;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes dropFall {
+            0% {
+                transform: translateY(0) translateX(-50%);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(70px) translateX(-50%);
+                opacity: 0;
+            }
+        }
+
+        .content-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .blood-bag {
+            width: 200px;
+            height: auto;
+            animation: swing 3s ease-in-out infinite;
+        }
+
+        @keyframes swing {
+
+            0%,
+            100% {
+                transform: rotate(-2deg);
+            }
+
+            50% {
+                transform: rotate(2deg);
+            }
+        }
+
+        .blood-bag-container {
+            position: relative;
+        }
+
+        .blood-bag svg {
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
+        }
+
+        .heartbeat-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .heartbeat-line {
+            width: 400px;
+            height: 100px;
+            position: relative;
+        }
+
+        svg.ecg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .ecg-path {
+            stroke: #c74853;
+            stroke-width: 2.5;
+            fill: none;
+            stroke-dasharray: 800;
+            stroke-dashoffset: 800;
+            animation: drawECG 3s ease-in-out infinite;
+        }
+
+        @keyframes drawECG {
+            0% {
+                stroke-dashoffset: 800;
+            }
+
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        /* Ligne reliant la poche de sang à l'ECG avec un cœur */
+        .connecting-line {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(to right, #8b1a1a, #c74853);
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 30px;
+            color: #8b1a1a;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+        }
+
+        p {
+            font-size: 32px;
+            color: #8b1a1a;
+            font-weight: 500;
+            letter-spacing: 1px;
+            font-family: 'Segoe Print', 'Comic Sans MS', cursive;
+        }
+
+        /* Nouveaux styles pour les ajouts */
+        .logo-addition {
+            position: absolute;
+            top: -20px;
+            right: -150px;
+            font-size: 24px;
+            color: #8b1a1a;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .blood-bag-addition {
+            position: absolute;
+            top: -30px;
+            left: -200px;
+            font-size: 18px;
+            color: #8b1a1a;
+            text-align: center;
+            width: 150px;
+        }
+
+        .ecg-addition {
+            font-size: 18px;
+            color: #8b1a1a;
+            margin-top: 10px;
+        }
+
+        .bottom-addition {
+            margin-top: 40px;
+            font-size: 24px;
+            color: #8b1a1a;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .cylinder-button {
+            width: 200px;
+            height: 40px;
+            background: linear-gradient(to right, #8b1a1a, #a52a2a);
+            border-radius: 20px;
+            border: 2px solid #666;
+            color: white;
+            font-family: 'Segoe Print', 'Comic Sans MS', cursive;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .cylinder-button:hover {
+            background: linear-gradient(to right, #a52a2a, #b22222);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 60px;
+                letter-spacing: 4px;
+            }
+
+            .content-wrapper {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .blood-bag {
+                width: 150px;
+            }
+
+            .heartbeat-line {
+                width: 300px;
+                height: 80px;
+            }
+
+            p {
+                font-size: 24px;
+            }
+
+            .logo-addition {
+                right: -100px;
+                font-size: 18px;
+            }
+
+            .blood-bag-addition {
+                left: -150px;
+                font-size: 14px;
+            }
+
+            .bottom-addition {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .connecting-line {
+                width: 150px;
+            }
+
+            .heart {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="title-container">
+            <h1>
+                <span class="letter">A<span class="drop"></span></span><span class="letter">m<span
+                        class="drop"></span></span><span class="letter">a<span class="drop"></span></span><span
+                    class="letter">l<span class="drop"></span></span>
+            </h1>
+            <!-- Ajout à côté du logo -->
+            <div class="logo-addition">
+                Initiative pour la Vie
+            </div>
+        </div>
+
+        <div class="content-wrapper">
+            <!-- Ligne reliant avec cœur -->
+            <div class="connecting-line"></div>
+            <div class="heart">❤</div>
+
+            <div class="blood-bag-container">
+                <!-- Ajout à côté de la poche de sang -->
+                <div class="blood-bag-addition">
+                    Chaque don sauve jusqu'à 3 vies !
+                </div>
+                <div class="blood-bag">
+                    <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Crochet -->
+                        <circle cx="100" cy="15" r="8" fill="#666" stroke="#333" stroke-width="2" />
+
+                        <!-- Tube supérieur -->
+                        <rect x="85" y="23" width="30" height="20" fill="#e0e0e0" stroke="#333" stroke-width="2" />
+
+                        <!-- Sac de sang principal plus réaliste -->
+                        <path
+                            d="M 70,43 Q 70,43 70,50 L 70,220 Q 70,250 100,250 Q 130,250 130,220 L 130,50 Q 130,43 130,43 Z"
+                            fill="#fff" stroke="#333" stroke-width="2.5" opacity="0.3" />
+
+                        <!-- Sang à l'intérieur avec niveaux plus réalistes -->
+                        <path d="M 75,80 L 75,215 Q 75,240 100,240 Q 125,240 125,215 L 125,80 Z" fill="#c7243a"
+                            opacity="0.9" />
+
+                        <!-- Effet de brillance sur le plastique -->
+                        <ellipse cx="85" cy="100" rx="8" ry="25" fill="#fff" opacity="0.4" />
+                        <ellipse cx="115" cy="150" rx="6" ry="20" fill="#fff" opacity="0.3" />
+
+                        <!-- Étiquette plus détaillée -->
+                        <rect x="80" y="60" width="40" height="25" fill="#fff" stroke="#333" stroke-width="1.5"
+                            rx="2" />
+                        <text x="100" y="72" text-anchor="middle" font-size="8" fill="#333">Type O+</text>
+                        <text x="100" y="80" text-anchor="middle" font-size="6" fill="#333">Exp: 12/2024</text>
+
+                        <!-- Tube inférieur avec plus de détails -->
+                        <path d="M 100,250 Q 100,255 95,260 L 85,270 Q 80,275 75,280 L 70,285" fill="none"
+                            stroke="#c7243a" stroke-width="6" />
+                        <path d="M 100,250 Q 100,255 95,260 L 85,270 Q 80,275 75,280 L 70,285" fill="none" stroke="#999"
+                            stroke-width="8" opacity="0.3" />
+
+                        <!-- Gouttes au bout du tube -->
+                        <circle cx="68" cy="287" r="3" fill="#c7243a" />
+                        <circle cx="66" cy="290" r="2" fill="#c7243a" opacity="0.7" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="heartbeat-wrapper">
+                <div class="heartbeat-line">
+                    <svg class="ecg" viewBox="0 0 400 100" xmlns="http://www.w3.org/2000/svg">
+                        <path class="ecg-path" d="
+                            M 0,50 
+                            L 120,50 
+                            L 135,50 
+                            L 145,25 
+                            L 155,75 
+                            L 165,20 
+                            L 175,85 
+                            L 185,50 
+                            L 200,50
+                            L 210,50
+                            L 220,35
+                            L 230,65
+                            L 240,50
+                            L 400,50
+                        " />
+                    </svg>
+                </div>
+                <!-- Ajout à côté de l'ECG -->
+                <div class="ecg-addition">
+                    Un battement pour chaque don !
+                </div>
+            </div>
+        </div>
+
+        <p>Donner du sang | sauver des vies</p>
+
+        <!-- Ajout en bas -->
+        <button onclick="window.location.href='page2.php';"
+    style="
+        padding: 12px 28px;
+        background-color: #8B1E28;    /* même rouge */
+        color: white;
+        border: none;
+        border-radius: 40px;          /* forme ovale comme sur la page */
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.25);  /* même ombre */
+        transition: 0.3s ease;
+    "
+    onmouseover="this.style.transform='translateY(-3px)'"
+    onmouseout="this.style.transform='translateY(0)'">
+   Rejoindre la communauté
+</button>
+    </div>
+</body>
+
+</html>

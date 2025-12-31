@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AMAL | Nos Centres & Services</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe Print', "Comic Sans MS", "Poppins", cursive !important;
+        }
+
+        body {
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #E8789A 0%, #F0A0B8 50%, #F8C0D0 100%);
+            position: relative;
+        }
+
+        /* Animated background */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle at 30% 40%, rgba(255, 182, 193, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Floating hearts */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-icon {
+            position: absolute;
+            font-size: 25px;
+            color: rgba(255, 255, 255, 0.12);
+            animation: float 18s infinite ease-in-out;
+        }
+
+        .heart-icon:nth-child(1) {
+            left: 15%;
+            animation-delay: 0s;
+        }
+
+        .heart-icon:nth-child(2) {
+            left: 35%;
+            animation-delay: 4s;
+        }
+
+        .heart-icon:nth-child(3) {
+            left: 55%;
+            animation-delay: 8s;
+        }
+
+        .heart-icon:nth-child(4) {
+            left: 75%;
+            animation-delay: 2s;
+        }
+
+        .heart-icon:nth-child(5) {
+            left: 85%;
+            animation-delay: 6s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.7;
+            }
+
+            90% {
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding-left: 100px;
+            padding-right: 40px;
+            z-index: 1;
+        }
+
+        .hero>* {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            cursor: pointer;
+            pointer-events: auto;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            color: #fff;
+            font-size: 28px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            25% {
+                transform: scale(1.1);
+            }
+
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        /* Slide indicator */
+        .slide-indicator {
+            position: absolute;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .slide-num {
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .slide-line {
+            width: 2px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.4);
+            position: relative;
+        }
+
+        .slide-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20%;
+            background: white;
+            animation: slideProgress 4s infinite;
+        }
+
+        @keyframes slideProgress {
+
+            0%,
+            100% {
+                height: 20%;
+            }
+
+            50% {
+                height: 60%;
+            }
+        }
+
+        .slide-num-end {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        /* Hero content */
+        .hero-content {
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .title {
+            color: white;
+            font-size: 62px;
+            font-weight: 700;
+            line-height: 1.1;
+            max-width: 900px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Contact icons */
+        .contact-icons {
+            margin-top: 10px;
+            display: flex;
+            gap: 14px;
+        }
+
+        .contact-icons a {
+            color: white;
+            font-size: 22px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            transition: transform .18s;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .contact-icons a:hover {
+            transform: translateY(-4px) scale(1.1);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* Menu button */
+        .menu-btn {
+            position: absolute;
+            right: 80px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: white;
+            pointer-events: auto;
+        }
+
+        .menu-line {
+            width: 35px;
+            height: 2px;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        .menu-text {
+            font-size: 14px;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+
+
+        /* CONTENT SECTION */
+        .content-section {
+            min-height: 100vh;
+            padding: 100px 100px 80px;
+            background: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            color: #D84B7A;
+            font-size: 48px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            color: #666;
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Services Grid */
+        .services-section {
+            margin-bottom: 100px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #ffe6eb 0%, #ffd6e0 100%);
+            padding: 40px 30px;
+            border-radius: 60px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(216, 75, 122, 0.15);
+            transition: all 0.3s ease;
+            border: 3px solid #ffb3c1;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(216, 75, 122, 0.25);
+        }
+
+        .service-icon {
+            font-size: 56px;
+            color: #D84B7A;
+            margin-bottom: 25px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.15) rotate(8deg);
+        }
+
+        .service-title {
+            color: #D84B7A;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .service-text {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Centres Section */
+        .centres-section {
+            margin-bottom: 80px;
+        }
+
+        .centres-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .centre-card {
+            background: white;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(216, 75, 122, 0.15);
+            transition: all 0.3s ease;
+            border: 3px solid #ffb3c1;
+        }
+
+        .centre-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 15px 45px rgba(216, 75, 122, 0.25);
+        }
+
+        .centre-header {
+            background: linear-gradient(135deg, #D84B7A 0%, #E8789A 100%);
+            padding: 30px;
+            color: white;
+        }
+
+        .centre-name {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .centre-city {
+            font-size: 17px;
+            opacity: 0.95;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .centre-body {
+            padding: 30px;
+        }
+
+        .centre-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .centre-info i {
+            color: #D84B7A;
+            font-size: 20px;
+            margin-top: 3px;
+            min-width: 25px;
+        }
+
+        .centre-info-text {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .centre-hours {
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe6eb 100%);
+            padding: 20px;
+            border-radius: 25px;
+            margin-top: 25px;
+        }
+
+        .centre-hours strong {
+            color: #D84B7A;
+            display: block;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .centre-hours p {
+            color: #666;
+            font-size: 14px;
+            margin: 6px 0;
+        }
+
+        .centre-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .centre-btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 15px;
+        }
+
+        .centre-btn.primary {
+            background: linear-gradient(135deg, #D84B7A, #E8789A);
+            color: white;
+            box-shadow: 0 4px 15px rgba(216, 75, 122, 0.3);
+        }
+
+        .centre-btn.primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(216, 75, 122, 0.4);
+        }
+
+        .centre-btn.secondary {
+            background: white;
+            color: #D84B7A;
+            border: 2px solid #D84B7A;
+        }
+
+        .centre-btn.secondary:hover {
+            background: #D84B7A;
+            color: white;
+        }
+
+
+
+        /* Side menu */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            right: -380px;
+            width: 380px;
+            height: 100%;
+            background: #ffe6eb;
+            padding: 40px 20px;
+            box-shadow: -8px 0 30px rgba(0, 0, 0, 0.18);
+            transition: right 0.45s ease;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-radius: 60px 0 0 60px;
+            overflow-y: auto;
+        }
+
+        .side-menu.open {
+            right: 0;
+        }
+
+        .side-menu h2 {
+            color: #D84B7A;
+            margin-bottom: 18px;
+            font-size: 22px;
+        }
+
+        .side-menu ul {
+            list-style: none;
+            width: 100%;
+            padding: 0 8px;
+        }
+
+        .side-menu ul li {
+            margin: 10px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .side-menu ul li a {
+            text-decoration: none;
+            color: #D84B7A;
+            font-size: 17px;
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 50px;
+            background: #ffd6e0;
+            width: 90%;
+            text-align: center;
+            transition: background .18s, transform .12s;
+            border: 1px solid #ffb3c1;
+        }
+
+        .side-menu ul li a:hover {
+            background: #ffb3c1;
+            transform: translateY(-4px);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            font-size: 26px;
+            cursor: pointer;
+            color: #D84B7A;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero {
+                padding-left: 30px;
+                padding-right: 24px;
+            }
+
+            .content-section {
+                padding: 80px 30px 60px;
+            }
+
+            .title {
+                font-size: 42px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .menu-btn {
+                right: 28px;
+            }
+
+            .side-menu {
+                width: 300px;
+            }
+
+            .centres-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .map-section,
+            .contact-section {
+                padding: 40px 25px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .title {
+                font-size: 32px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .slide-indicator {
+                display: none;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .centre-actions {
+                flex-direction: column;
+            }
+
+            .map-placeholder {
+                height: 300px;
+                font-size: 16px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .heart {
+                display: inline-block;
+                animation: heartbeat 1.2s infinite;
+                font-size: 32px;
+                margin-left: 8px;
+            }
+
+            @keyframes heartbeat {
+                0% {
+                    transform: scale(1);
+                }
+
+                30% {
+                    transform: scale(1.3);
+                }
+
+                40% {
+                    transform: scale(1);
+                }
+
+                70% {
+                    transform: scale(1.3);
+                }
+
+                100% {
+                    transform: scale(1);
+                }
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating hearts background -->
+    <div class="floating-hearts">
+        <i class="fas fa-heart heart-icon"></i>
+        <i class="fas fa-heart heart-icon"></i>
+        <i class="fas fa-heart heart-icon"></i>
+        <i class="fas fa-heart heart-icon"></i>
+        <i class="fas fa-heart heart-icon"></i>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <!-- Header -->
+        <div class="header">
+            <a href="#" class="logo"><i class="fas fa-heart"></i><span> AMAL</span></a>
+        </div>
+
+        <!-- Slide indicator -->
+        <div class="slide-indicator">
+            <span class="slide-num">03</span>
+            <div class="slide-line"></div>
+            <span class="slide-num-end">05</span>
+        </div>
+
+        <!-- Hero content -->
+        <div class="hero-content">
+            <p class="subtitle">TROUVEZ LE CENTRE LE PLUS PROCHE</p>
+            <h1 class="title">NOS CENTRES<br>& NOS SERVICES</h1>
+
+            <div class="contact-icons" aria-label="contact">
+                <a href="https://facebook.com/amal" target="_blank" title="Facebook"><i
+                        class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com/amal" target="_blank" title="Instagram"><i
+                        class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/212600000000" target="_blank" title="WhatsApp"><i
+                        class="fab fa-whatsapp"></i></a>
+                <a href="https://linkedin.com/company/amal" target="_blank" title="LinkedIn"><i
+                        class="fab fa-linkedin-in"></i></a>
+                <a href="https://tiktok.com/@amal" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+
+        <!-- Menu button -->
+        <div class="menu-btn" id="menu-btn">
+            <div class="menu-line"></div>
+            <div class="menu-line"></div>
+            <span class="menu-text">Menu</span>
+        </div>
+
+
+    </section>
+
+    <!-- CONTENT SECTION -->
+    <section class="content-section">
+        <!-- Services Section -->
+        <div class="services-section">
+            <h2 class="section-title">Nos Services</h2>
+            <p class="section-subtitle">Des services complets pour faciliter votre don de sang et garantir la meilleure
+                expérience possible</p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-calendar-check service-icon"></i>
+                    <h3 class="service-title">Prise de Rendez-vous</h3>
+                    <p class="service-text">Réservez votre créneau en ligne pour éviter l'attente et gagner du temps</p>
+                </div>
+
+                <div class="service-card">
+                    <i class="fas fa-user-md service-icon"></i>
+                    <h3 class="service-title">Consultation Médicale</h3>
+                    <p class="service-text">Examen médical complet et gratuit avant chaque don de sang</p>
+                </div>
+
+                <div class="service-card">
+                    <i class="fas fa-vial service-icon"></i>
+                    <h3 class="service-title">Tests Sanguins</h3>
+                    <p class="service-text">Analyses gratuites pour déterminer votre groupe sanguin et votre état de
+                        santé</p>
+                </div>
+
+                <div class="service-card">
+                    <i class="fas fa-mobile-alt service-icon"></i>
+                    <h3 class="service-title">Suivi en Ligne</h3>
+                    <p class="service-text">Suivez l'historique de vos dons et recevez des rappels personnalisés</p>
+                </div>
+
+                <div class="service-card">
+                    <i class="fas fa-ambulance service-icon"></i>
+                    <h3 class="service-title">Collecte Mobile</h3>
+                    <p class="service-text">Unités mobiles disponibles pour des collectes dans votre quartier</p>
+                </div>
+
+                <div class="service-card">
+                    <i class="fas fa-hand-holding-heart service-icon"></i>
+                    <h3 class="service-title">Accompagnement</h3>
+                    <p class="service-text">Personnel qualifié pour vous accompagner durant tout le processus</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Centres Section -->
+        <div class="centres-section">
+            <h2 class="section-title">Nos Centres de Don</h2>
+            <p class="section-subtitle">Trouvez le centre de transfusion sanguine le plus proche de chez vous</p>
+
+            <div class="centres-grid">
+                <!-- Centre Casablanca -->
+                <div class="centre-card">
+                    <div class="centre-header">
+                        <h3 class="centre-name">Centre AMAL Casablanca</h3>
+                        <p class="centre-city"><i class="fas fa-map-marker-alt"></i> Casablanca</p>
+                    </div>
+                    <div class="centre-body">
+                        <div class="centre-info">
+                            <i class="fas fa-location-dot"></i>
+                            <p class="centre-info-text">Avenue des FAR, quartier Maarif, Casablanca</p>
+                        </div>
+                        <div class="centre-info">
+                            <i class="fas fa-phone"></i>
+                            <p class="centre-info-text">+212 522 123 456</p>
+                        </div>
+                        <div class="centre-info">
+                            <i class="fas fa-envelope"></i>
+                            <p class="centre-info-text">casablanca@amal.ma</p>
+                        </div>
+                        <div class="centre-hours">
+                            <strong>Horaires d'ouverture :</strong>
+                            <p>Lundi - Vendredi : 8h00 - 18h00</p>
+                            <p>Samedi : 9h00 - 14h00</p>
+                            <p>Dimanche : Fermé</p>
+                        </div>
+                        <div class="centre-actions">
+                            <button class="centre-btn primary"
+                                onclick="alert('Redirection vers la prise de rendez-vous...')">Prendre RDV</button>
+                            <button class="centre-btn secondary"
+                                onclick="window.open('https://www.google.com/maps', '_blank')">Itinéraire</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Centre Rabat -->
+                <div class="centre-card">
+                    <div class="centre-header">
+                        <h3 class="centre-name">Centre AMAL Rabat</h3>
+                        <p class="centre-city"><i class="fas fa-map-marker-alt"></i> Rabat</p>
+                    </div>
+                    <div class="centre-body">
+                        <div class="centre-info">
+                            <i class="fas fa-location-dot"></i>
+                            <p class="centre-info-text">Boulevard Mohammed V, Agdal, Rabat</p>
+                        </div>
+                        <div class="centre-info">
+                            <i class="fas fa-phone"></i>
+                            <p class="centre-info-text">+212 537 234 567</p>
+                        </div>
+                        <div class="centre-info">
+                            <i class="fas fa-envelope"></i>
+                            <p class="centre-info-text">rabat@amal.ma</p>
+                        </div>
+                        <div class="centre-hours">
+                            <strong>Horaires d'ouverture :</strong>
+                            <p>Lundi - Vendredi : 8h00 - 18h00</p>
+                            <p>Samedi : 9h00 - 14h00</p>
+                            <p>Dimanche : Fermé</p>
+                        </div>
+                        <div class="centre-actions">
+                            <button class="centre-btn primary"
+                                onclick="alert('Redirection vers la prise de rendez-vous...')">Prendre RDV</button>
+                            <button class="centre-btn secondary"
+                                onclick="window.open('https://www.google.com/maps', '_blank')">Itinéraire</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Centre Marrakech -->
+                <div class="centre-card">
+                    <div class="centre-header">
+                        <h3 class="centre-name">Centre AMAL Marrakech</h3>
+                        <p class="centre-city"><i class="fas fa-map-marker-alt"></i> Marrakech</p>
+                    </div>
+                    <div class="centre-body">
+                        <div class="centre-info">
+                            <i class="fas fa-location-dot"></i>
+                            <p class="centre-info-text">Avenue Hassan II, Guéliz, Marrakech</p>
+                        </div>
+                        <div class="centre-info">
+                            <i class="fas fa-phone"></i>
+                            <p class="centre-info-text">+212 524 345 678</p>
+                        </div>
+                        <div class="centre-info">
+                            <i class="fas fa-envelope"></i>
+                            <p class="centre-info-text">marrakech@amal.ma</p>
+                        </div>
+                        <div class="centre-hours">
+                            <strong>Horaires d'ouverture :</strong>
+                            <p>Lundi - Vendredi : 8h00 - 18h00</p>
+                            <p>Samedi : 9h00 - 14h00</p>
+                            <p>Dimanche : Fermé</p>
+                        </div>
+                        <div class="centre-actions">
+                            <button class="centre-btn primary"
+                                onclick="alert('Redirection vers la prise de rendez-vous...')">Prendre RDV</button>
+                            <button class="centre-btn secondary"
+                                onclick="window.open('https://www.google.com/maps', '_blank')">Itinéraire</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Centre Fès -->
+                <div class="centre-card">
+                    <div class="centre-header">
+                        <h3 class="centre-name">Centre AMAL Fès</h3>
+                        <p class="centre-city"><i class="fas fa-map-marker-alt"></i> Fès</p>
+                    </div>
+                    <div class="centre-body">
+                        <div class="centre-info">
+                            <i class="fas fa-location-dot"></i>
+                            <p class="centre-info-text">Avenue Allal Ben Abdellah, Ville Nouvelle, Fès</p>
+                        </div>
+                        <div class="centre-info">
+                            <i class="fas fa-phone"></i>
+                            <p class="centre-info-text">+212 535 456 789</p>
+                        </div>
+                        <div class="centre-info">
+                            <i class="fas fa-envelope"></i>
+                            <p class="centre-info-text">fes@amal.ma</p>
+                        </div>
+                        <div class="centre-hours">
+                            <strong>Horaires d'ouverture :</strong>
+                            <p>Lundi - Vendredi : 8h00 - 18h00</p>
+                            <p>Samedi : 9h00 - 14h00</p>
+                            <p>Dimanche : Fermé</p>
+                        </div>
+                        <div class="centre-actions">
+                            <button class="centre-btn primary"
+                                onclick="alert('Redirection vers la prise de rendez-vous...')">Prendre RDV</button>
+                            <button class="centre-btn secondary"
+                                onclick="window.open('https://www.google.com/maps', '_blank')">Itinéraire</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Centre Tanger -->
+                <div class="centre-card">
+                    <div class="centre-header">
+                        <h3 class="centre-name">Centre AMAL Tanger</h3>
+                        <p class="centre-city"><i class="fas fa-map-marker-alt"></i> Tanger</p>
+                    </div>
+                    <div class="centre-body">
+                        <div class="centre-info">
+                            <i class="fas fa-location-dot"></i>
+                            <p class="centre-info-text">Boulevard Pasteur, Centre Ville, Tanger</p>
+                        </div>
+                        <div class="centre-info">
+                            <i class="fas fa-phone"></i>
+                            <p class="centre-info-text">+212 539 567 890</p>
+                        </div>
+                        <div class="centre-info">
+                            <i class="fas fa-envelope"></i>
+                            <p class="centre-info-text">tanger@amal.ma</p>
+                        </div>
+                        <div class="centre-hours">
+                            <strong>Horaires d'ouverture :</strong>
+                            <p>Lundi - Vendredi : 8h00 - 18h00</p>
+                            <p>Samedi : 9h00 - 14h00</p>
+                            <p>Dimanche : Fermé</p>
+                        </div>
+                        <div class="centre-actions">
+                            <button class="centre-btn primary"
+                                onclick="alert('Redirection vers la prise de rendez-vous...')">Prendre RDV</button>
+                            <button class="centre-btn secondary"
+                                onclick="window.open('https://www.google.com/maps', '_blank')">Itinéraire</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Centre Agadir -->
+                <div class="centre-card">
+                    <div class="centre-header">
+                        <h3 class="centre-name">Centre AMAL Agadir</h3>
+                        <p class="centre-city"><i class="fas fa-map-marker-alt"></i> Agadir</p>
+                    </div>
+                    <div class="centre-body">
+                        <div class="centre-info">
+                            <i class="fas fa-location-dot"></i>
+                            <p class="centre-info-text">Avenue Mohammed V, Talborjt, Agadir</p>
+                        </div>
+                        <div class="centre-info">
+                            <i class="fas fa-phone"></i>
+                            <p class="centre-info-text">+212 528 678 901</p>
+                        </div>
+                        <div class="centre-info">
+                            <i class="fas fa-envelope"></i>
+                            <p class="centre-info-text">agadir@amal.ma</p>
+                        </div>
+                        <div class="centre-hours">
+                            <strong>Horaires d'ouverture :</strong>
+                            <p>Lundi - Vendredi : 8h00 - 18h00</p>
+                            <p>Samedi : 9h00 - 14h00</p>
+                            <p>Dimanche : Fermé</p>
+                        </div>
+                        <div class="centre-actions">
+                            <button class="centre-btn primary"
+                                onclick="alert('Redirection vers la prise de rendez-vous...')">Prendre RDV</button>
+                            <button class="centre-btn secondary"
+                                onclick="window.open('https://www.google.com/maps', '_blank')">Itinéraire</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Centre Oujda -->
+                <div class="centre-card">
+                    <div class="centre-header">
+                        <h3 class="centre-name">Centre AMAL Oujda</h3>
+                        <p class="centre-city"><i class="fas fa-map-marker-alt"></i> Oujda</p>
+                    </div>
+                    <div class="centre-body">
+                        <div class="centre-info">
+                            <i class="fas fa-location-dot"></i>
+                            <p class="centre-info-text">Boulevard Mohammed VI, Centre Ville, Oujda</p>
+                        </div>
+                        <div class="centre-info">
+                            <i class="fas fa-phone"></i>
+                            <p class="centre-info-text">+212 536 789 012</p>
+                        </div>
+                        <div class="centre-info">
+                            <i class="fas fa-envelope"></i>
+                            <p class="centre-info-text">oujda@amal.ma</p>
+                        </div>
+                        <div class="centre-hours">
+                            <strong>Horaires d'ouverture :</strong>
+                            <p>Lundi - Vendredi : 8h00 - 18h00</p>
+                            <p>Samedi : 9h00 - 14h00</p>
+                            <p>Dimanche : Fermé</p>
+                        </div>
+                        <div class="centre-actions">
+                            <button class="centre-btn primary"
+                                onclick="alert('Redirection vers la prise de rendez-vous...')">Prendre RDV</button>
+                            <button class="centre-btn secondary"
+                                onclick="window.open('https://www.google.com/maps', '_blank')">Itinéraire</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIDE MENU -->
+    <aside id="side-menu" class="side-menu" aria-hidden="true">
+        <span class="close-btn" id="close-side">&times;</span>
+        <h2>Menu</h2>
+        <ul>
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#pourquoi">Pourquoi donner le sang ?</a></li>
+            <li><a href="#centres">Nos centres/Nos services</a></li>
+            <li><a href="#aides">Aides</a></li>
+            <li><a href="#etapes">Les étapes pour faire le don</a></li>
+            <li><a href="#contact">Contactez-nous</a></li>
+        </ul>
+    </aside>
+
+    <!-- SCRIPTS -->
+    <script>
+        // SIDE MENU toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const sideMenu = document.getElementById('side-menu');
+        const closeSide = document.getElementById('close-side');
+
+        menuBtn.addEventListener('click', () => {
+            sideMenu.classList.add('open');
+            sideMenu.setAttribute('aria-hidden', 'false');
+        });
+
+        closeSide.addEventListener('click', () => {
+            sideMenu.classList.remove('open');
+            sideMenu.setAttribute('aria-hidden', 'true');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (sideMenu.classList.contains('open') &&
+                !sideMenu.contains(e.target) &&
+                !menuBtn.contains(e.target)) {
+                sideMenu.classList.remove('open');
+                sideMenu.setAttribute('aria-hidden', 'true');
+            }
+        });
+
+        // Simple slider indicator increment
+        let currentSlide = 3;
+        const slideNum = document.querySelector('.slide-num');
+        setInterval(() => {
+            currentSlide = currentSlide >= 5 ? 1 : currentSlide + 1;
+            if (slideNum) slideNum.textContent = '0' + currentSlide;
+        }, 4000);
+    </script>
+</body>
+
+</html>

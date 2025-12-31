@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AMAL | Pourquoi Donner Le Sang</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe Print', "Comic Sans MS", "Poppins", cursive !important;
+        }
+
+        body {
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #D84B7A 0%, #E8789A 50%, #F0A0B8 100%);
+            position: relative;
+        }
+
+        /* Animated background hearts */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(255, 107, 157, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 182, 193, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Floating heart icons */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-icon {
+            position: absolute;
+            font-size: 30px;
+            color: rgba(255, 255, 255, 0.1);
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .heart-icon:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .heart-icon:nth-child(2) {
+            left: 25%;
+            animation-delay: 3s;
+        }
+
+        .heart-icon:nth-child(3) {
+            left: 40%;
+            animation-delay: 6s;
+        }
+
+        .heart-icon:nth-child(4) {
+            left: 60%;
+            animation-delay: 2s;
+        }
+
+        .heart-icon:nth-child(5) {
+            left: 75%;
+            animation-delay: 5s;
+        }
+
+        .heart-icon:nth-child(6) {
+            left: 90%;
+            animation-delay: 8s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.6;
+            }
+
+            90% {
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding-left: 100px;
+            padding-right: 40px;
+            z-index: 1;
+        }
+
+        .hero>* {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header (fixed) */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            cursor: pointer;
+            pointer-events: auto;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            color: #ff6b9d;
+            font-size: 28px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            25% {
+                transform: scale(1.1);
+            }
+
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        /* Slide indicator */
+        .slide-indicator {
+            position: absolute;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .slide-num {
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .slide-line {
+            width: 2px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.28);
+            position: relative;
+        }
+
+        .slide-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20%;
+            background: white;
+            animation: slideProgress 4s infinite;
+        }
+
+        @keyframes slideProgress {
+
+            0%,
+            100% {
+                height: 20%;
+            }
+
+            50% {
+                height: 60%;
+            }
+        }
+
+        .slide-num-end {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+
+        /* Main content text */
+        .main-content {
+            z-index: 2;
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 18px;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+        }
+
+        .title {
+            color: white;
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.05;
+            max-width: 820px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.18);
+        }
+
+        /* Contact icons */
+        .contact-icons {
+            margin-top: 10px;
+            display: flex;
+            gap: 14px;
+        }
+
+        .contact-icons a {
+            color: white;
+            font-size: 22px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            transition: transform .18s;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-icons a:hover {
+            transform: translateY(-4px) scale(1.1);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Menu button */
+        .menu-btn {
+            position: absolute;
+            right: 80px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: white;
+            pointer-events: auto;
+        }
+
+        .menu-line {
+            width: 35px;
+            height: 2px;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        .menu-text {
+            font-size: 14px;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        /* CONTENT SECTION */
+        .content-section {
+            min-height: 100vh;
+            padding: 80px 100px;
+            background: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            color: #D84B7A;
+            font-size: 42px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        /* Reasons grid - Cylindres curvilignes */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .reason-card {
+            background: linear-gradient(135deg, #ffe6eb 0%, #ffd6e0 100%);
+            padding: 40px 30px;
+            border-radius: 60px;
+            box-shadow: 0 8px 20px rgba(216, 75, 122, 0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 3px solid #ffb3c1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 280px;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(216, 75, 122, 0.3);
+        }
+
+        .reason-icon {
+            font-size: 52px;
+            color: #D84B7A;
+            margin-bottom: 18px;
+            display: block;
+        }
+
+        .reason-title {
+            color: #D84B7A;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .reason-text {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* Stats section - Cylindres curvilignes */
+        .stats-section {
+            background: linear-gradient(135deg, #D84B7A 0%, #E8789A 100%);
+            padding: 50px;
+            border-radius: 60px;
+            margin: 60px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px 20px;
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-label {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        /* Info boxes */
+        .info-box {
+            background: #fff5f7;
+            padding: 40px;
+            border-radius: 30px;
+            border-left: 6px solid #D84B7A;
+            margin: 40px 0;
+        }
+
+        .info-box h3 {
+            color: #D84B7A;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .info-box p {
+            color: #555;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-box ul li {
+            color: #555;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .info-box ul li::before {
+            content: "❤";
+            position: absolute;
+            left: 0;
+            color: #D84B7A;
+            font-size: 20px;
+        }
+
+        /* CTA section */
+        .cta-section {
+            text-align: center;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #ffe6eb 0%, #ffd6e0 100%);
+            border-radius: 40px;
+            margin-top: 60px;
+        }
+
+        .cta-title {
+            color: #D84B7A;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            background: #D84B7A;
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(216, 75, 122, 0.3);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            background: #c23a64;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(216, 75, 122, 0.4);
+        }
+
+        .cta-btn.secondary {
+            background: white;
+            color: #D84B7A;
+            border: 2px solid #D84B7A;
+        }
+
+        .cta-btn.secondary:hover {
+            background: #D84B7A;
+            color: white;
+        }
+
+        /* Side menu */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            right: -380px;
+            width: 380px;
+            height: 100%;
+            background: #ffe6eb;
+            padding: 40px 20px;
+            box-shadow: -8px 0 30px rgba(0, 0, 0, 0.18);
+            transition: right 0.45s ease;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-radius: 60px 0 0 60px;
+            overflow-y: auto;
+        }
+
+        .side-menu.open {
+            right: 0;
+        }
+
+        .side-menu h2 {
+            color: #D84B7A;
+            margin-bottom: 18px;
+            font-size: 22px;
+        }
+
+        .side-menu ul {
+            list-style: none;
+            width: 100%;
+            padding: 0 8px;
+        }
+
+        .side-menu ul li {
+            margin: 10px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .side-menu ul li a {
+            text-decoration: none;
+            color: #D84B7A;
+            font-size: 17px;
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 50px;
+            background: #ffd6e0;
+            width: 90%;
+            text-align: center;
+            transition: background .18s, transform .12s;
+            border: 1px solid #ffb3c1;
+        }
+
+        .side-menu ul li a:hover {
+            background: #ffb3c1;
+            transform: translateY(-4px);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            font-size: 26px;
+            cursor: pointer;
+            color: #D84B7A;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero {
+                padding-left: 30px;
+                padding-right: 24px;
+            }
+
+            .content-section {
+                padding: 60px 30px;
+            }
+
+            .title {
+                font-size: 36px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .menu-btn {
+                right: 28px;
+            }
+
+            .side-menu {
+                width: 300px;
+            }
+
+            .reasons-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .stats-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            .title {
+                font-size: 28px;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+
+            .slide-indicator {
+                display: none;
+            }
+
+            .stat-number {
+                font-size: 36px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .reasons-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating hearts background -->
+    <div class="floating-hearts">
+        <i class="fas fa-heart heart-icon"></i>
+        <i class="fas fa-heart heart-icon"></i>
+        <i class="fas fa-heart heart-icon"></i>
+        <i class="fas fa-heart heart-icon"></i>
+        <i class="fas fa-heart heart-icon"></i>
+        <i class="fas fa-heart heart-icon"></i>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <!-- Header (fixed) -->
+        <div class="header" aria-hidden="true">
+            <a href="javascript:void(0)" onclick="scrollToTop()" class="logo"><i class="fas fa-heart"></i><span>
+                    AMAL</span></a>
+        </div>
+
+        <!-- Slide indicator (left) -->
+        <div class="slide-indicator" aria-hidden="true">
+            <span class="slide-num">02</span>
+            <div class="slide-line"></div>
+            <span class="slide-num-end">05</span>
+        </div>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <p class="subtitle">Ensemble pour sauver des vies</p>
+            <h1 class="title">POURQUOI DONNER<br>LE SANG ?</h1>
+
+            <div class="contact-icons" aria-label="contact">
+                <a href="https://facebook.com/amal" target="_blank" title="Facebook"><i
+                        class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com/amal" target="_blank" title="Instagram"><i
+                        class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/212600000000" target="_blank" title="WhatsApp"><i
+                        class="fab fa-whatsapp"></i></a>
+                <a href="https://linkedin.com/company/amal" target="_blank" title="LinkedIn"><i
+                        class="fab fa-linkedin-in"></i></a>
+                <a href="https://tiktok.com/@amal" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+
+        <!-- Menu button -->
+        <div class="menu-btn" id="menu-btn" aria-label="ouvrir le menu">
+            <div class="menu-line"></div>
+            <div class="menu-line"></div>
+            <span class="menu-text">Menu</span>
+        </div>
+    </section>
+
+    <!-- CONTENT SECTION -->
+    <section class="content-section" id="content">
+        <h2 class="section-title">Un Geste Simple, Un Impact Énorme</h2>
+
+        <!-- Reasons Grid - Cylindres curvilignes -->
+        <div class="reasons-grid">
+            <div class="reason-card">
+                <i class="fas fa-heartbeat reason-icon"></i>
+                <h3 class="reason-title">Sauver des Vies</h3>
+                <p class="reason-text">Chaque don de sang peut sauver jusqu'à 3 vies. Votre générosité peut faire la
+                    différence entre la vie et la mort pour quelqu'un dans le besoin.</p>
+            </div>
+
+            <div class="reason-card">
+                <i class="fas fa-hospital reason-icon"></i>
+                <h3 class="reason-title">Urgences Médicales</h3>
+                <p class="reason-text">Les accidents, chirurgies et maladies graves nécessitent des transfusions
+                    sanguines d'urgence. Votre don aide les hôpitaux à répondre rapidement.</p>
+            </div>
+
+            <div class="reason-card">
+                <i class="fas fa-baby reason-icon"></i>
+                <h3 class="reason-title">Naissances Complexes</h3>
+                <p class="reason-text">De nombreuses femmes ont besoin de transfusions lors d'accouchements difficiles.
+                    Votre don contribue à des naissances sécurisées.</p>
+            </div>
+
+            <div class="reason-card">
+                <i class="fas fa-ribbon reason-icon"></i>
+                <h3 class="reason-title">Lutte Contre le Cancer</h3>
+                <p class="reason-text">Les patients atteints de cancer nécessitent souvent des transfusions pendant
+                    leurs traitements. Votre sang les aide à combattre la maladie.</p>
+            </div>
+
+            <div class="reason-card">
+                <i class="fas fa-hands-helping reason-icon"></i>
+                <h3 class="reason-title">Solidarité Nationale</h3>
+                <p class="reason-text">Le don de sang renforce les liens communautaires et montre notre solidarité
+                    envers ceux qui souffrent au Maroc.</p>
+            </div>
+
+            <div class="reason-card">
+                <i class="fas fa-user-check reason-icon"></i>
+                <h3 class="reason-title">Bilan de Santé Gratuit</h3>
+                <p class="reason-text">Chaque don inclut un examen médical complet gratuit qui vous permet de surveiller
+                    votre santé régulièrement.</p>
+            </div>
+        </div>
+
+        <!-- Stats Section - Cylindres curvilignes -->
+        <div class="stats-section">
+            <div class="stat-item">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Vies sauvées par don</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">1</div>
+                <div class="stat-label">Don toutes les 3 secondes</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">38%</div>
+                <div class="stat-label">De la population peut donner</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">45min</div>
+                <div class="stat-label">Durée moyenne d'un don</div>
+            </div>
+        </div>
+
+        <!-- Info Box 1 -->
+        <div class="info-box">
+            <h3>Qui Peut Donner ?</h3>
+            <ul>
+                <li>Être âgé(e) de 18 à 65 ans</li>
+                <li>Peser au moins 50 kg</li>
+                <li>Être en bonne santé générale</li>
+                <li>Ne pas avoir donné dans les 3 derniers mois (hommes) ou 4 mois (femmes)</li>
+                <li>Ne pas avoir de maladies transmissibles par le sang</li>
+            </ul>
+        </div>
+
+        <!-- Info Box 2 -->
+        <div class="info-box">
+            <h3>Les Bénéfices Pour Le Donneur</h3>
+            <p>Donner son sang n'est pas seulement un acte généreux envers les autres, c'est aussi bénéfique pour votre
+                propre santé :</p>
+            <ul>
+                <li>Stimulation de la production de nouvelles cellules sanguines</li>
+                <li>Réduction du risque de maladies cardiovasculaires</li>
+                <li>Dépistage gratuit de certaines maladies</li>
+                <li>Sentiment de satisfaction et de contribution sociale</li>
+                <li>Surveillance régulière de votre état de santé</li>
+            </ul>
+        </div>
+
+        <!-- Info Box 3 -->
+        <div class="info-box">
+            <h3>Le Sang : Une Ressource Précieuse et Irremplaçable</h3>
+            <p>Le sang humain ne peut pas être fabriqué artificiellement. Il n'existe aucun substitut au don de sang.
+                Chaque jour, des milliers de patients au Maroc dépendent de la générosité des donneurs pour survivre.
+            </p>
+            <p>Les besoins en sang sont constants : accidents de la route, complications lors d'accouchements,
+                interventions chirurgicales, traitement de maladies du sang comme la drépanocytose, et bien d'autres
+                situations médicales.</p>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section" id="contact">
+            <h2 class="cta-title">Prêt à Sauver des Vies ?</h2>
+            <div class="cta-buttons">
+                <a href="javascript:void(0)" onclick="scrollToTop()" class="cta-btn">Retour à l'Accueil</a>
+                <a href="mailto:contact@amal.ma" class="cta-btn secondary">Contactez-nous</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIDE MENU -->
+    <aside id="side-menu" class="side-menu" aria-hidden="true">
+        <span class="close-btn" id="close-side">&times;</span>
+        <h2>Menu</h2>
+        <ul>
+            <li><a href="javascript:void(0)" onclick="scrollToTop()">Accueil</a></li>
+            <li><a href="javascript:void(0)" onclick="scrollToContent()">Pourquoi donner le sang ?</a></li>
+            <li><a href="#centres">Nos centres/Nos services</a></li>
+            <li><a href="#aides">Aides</a></li>
+            <li><a href="#etapes">Les étapes pour faire le don</a></li>
+            <li><a href="#contact">Contactez-nous</a></li>
+        </ul>
+    </aside>
+
+    <script>
+        // Menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const sideMenu = document.getElementById('side-menu');
+        const closeSide = document.getElementById('close-side');
+
+        menuBtn.addEventListener('click', () => {
+            sideMenu.classList.add('open');
+            sideMenu.setAttribute('aria-hidden', 'false');
+        });
+
+        closeSide.addEventListener('click', () => {
+            sideMenu.classList.remove('open');
+            sideMenu.setAttribute('aria-hidden', 'true');
+        });
+
+        // Scroll functions
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            sideMenu.classList.remove('open');
+            sideMenu.setAttribute('aria-hidden', 'true');
+        }
+
+        function scrollToContent() {
+            document.getElementById('content').scrollIntoView({ behavior: 'smooth' });
+            sideMenu.classList.remove('open');
+            sideMenu.setAttribute('aria-hidden', 'true');
+        }
+
+        // Slider animation
+        let currentSlide = 2;
+        const slideNum = document.querySelector('.slide-num');
+        setInterval(() => {
+            currentSlide = currentSlide >= 5 ? 1 : currentSlide + 1;
+            if (slideNum) slideNum.textContent = '0' + currentSlide;
+        }, 4000);
+
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                        sideMenu.classList.remove('open');
+                        sideMenu.setAttribute('aria-hidden', 'true');
+                    }
+                }
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (sideMenu.classList.contains('open') &&
+                !sideMenu.contains(e.target) &&
+                !menuBtn.contains(e.target)) {
+                sideMenu.classList.remove('open');
+                sideMenu.setAttribute('aria-hidden', 'true');
+            }
+        });
+    </script>
+</body>
+
+</html>

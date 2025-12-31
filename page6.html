@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AMAL | Les Étapes du Don de Sang</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe Print', "Comic Sans MS", "Poppins", cursive !important;
+        }
+
+        body {
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #FFF5F7 0%, #FFFBFC 50%, #FFFFFF 100%);
+            min-height: 100vh;
+        }
+
+        /* Header (fixed) */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(216, 75, 122, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #D84B7A;
+            font-size: 24px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: #ff6b9d;
+            font-size: 28px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn-home {
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.25s;
+            border: 2px solid #D84B7A;
+            padding: 8px 20px;
+            background: white;
+            color: #D84B7A;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .btn-home:hover {
+            background: #D84B7A;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 120px 40px 60px;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            color: #D84B7A;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .hero-section p {
+            color: #E8789A;
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 20px;
+            line-height: 1.6;
+        }
+
+        /* Timeline Container */
+        .timeline-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 40px 80px;
+            position: relative;
+        }
+
+        /* Vertical Line */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #D84B7A 0%, #FF6B9D 50%, #FFB3C1 100%);
+            transform: translateX(-50%);
+        }
+
+        /* Step Item */
+        .step-item {
+            position: relative;
+            margin-bottom: 80px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .step-item:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Alternating Left/Right */
+        .step-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .step-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        /* Step Content */
+        .step-content {
+            flex: 1;
+            background: linear-gradient(145deg, #FFFFFF 0%, #FFF9FA 100%);
+            padding: 35px;
+            border-radius: 30px;
+            box-shadow: 0 10px 35px rgba(216, 75, 122, 0.12);
+            border: 1px solid rgba(216, 75, 122, 0.08);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .step-item:nth-child(odd) .step-content {
+            text-align: right;
+        }
+
+        .step-item:nth-child(even) .step-content {
+            text-align: left;
+        }
+
+        .step-content:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(216, 75, 122, 0.18);
+        }
+
+        .step-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #D84B7A 0%, #FF6B9D 100%);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            box-shadow: 0 6px 20px rgba(216, 75, 122, 0.3);
+        }
+
+        .step-title {
+            color: #D84B7A;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .step-description {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .step-duration {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #FFF5F7;
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: #D84B7A;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid rgba(216, 75, 122, 0.2);
+        }
+
+        /* Center Icon */
+        .step-icon-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100px;
+            height: 100px;
+            flex-shrink: 0;
+        }
+
+        .step-icon {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #D84B7A 0%, #FF6B9D 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            box-shadow: 0 10px 30px rgba(216, 75, 122, 0.35);
+            border: 5px solid white;
+            transition: transform 0.3s;
+        }
+
+        .step-item:hover .step-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Info Box */
+        .info-box {
+            max-width: 900px;
+            margin: 50px auto;
+            background: linear-gradient(135deg, #F5E8FF 0%, #FAF0FF 100%);
+            padding: 35px;
+            border-radius: 30px;
+            border-left: 5px solid #B580D1;
+            box-shadow: 0 10px 30px rgba(181, 128, 209, 0.15);
+        }
+
+        .info-box h3 {
+            color: #9B59B6;
+            font-size: 24px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-box ul li {
+            color: #444;
+            font-size: 16px;
+            margin: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .info-box ul li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #9B59B6;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            max-width: 900px;
+            margin: 60px auto 0;
+            background: linear-gradient(135deg, #D84B7A 0%, #FF6B9D 100%);
+            padding: 45px;
+            border-radius: 35px;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(216, 75, 122, 0.25);
+        }
+
+        .cta-section h2 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 16px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            background: white;
+            color: #D84B7A;
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            font-size: 15px;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .cta-btn.secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-btn.secondary:hover {
+            background: white;
+            color: #D84B7A;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 36px;
+            }
+
+            .timeline-line {
+                left: 30px;
+            }
+
+            .step-item,
+            .step-item:nth-child(odd),
+            .step-item:nth-child(even) {
+                flex-direction: row;
+                gap: 20px;
+                padding-left: 0;
+            }
+
+            .step-icon-wrapper {
+                width: 70px;
+                height: 70px;
+                position: relative;
+                left: -5px;
+            }
+
+            .step-icon {
+                font-size: 30px;
+            }
+
+            .step-content,
+            .step-item:nth-child(odd) .step-content,
+            .step-item:nth-child(even) .step-content {
+                text-align: left;
+                padding: 25px;
+            }
+
+            .timeline-container {
+                padding: 0 20px 60px;
+            }
+
+            .info-box,
+            .cta-section {
+                margin-left: 20px;
+                margin-right: 20px;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <i class="fas fa-heart"></i>
+            <span>AMAL</span>
+        </a>
+        <div class="header-right">
+            <a href="index.html" class="btn-home">
+                <i class="fas fa-home"></i> Accueil
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <h1>🩸 Les Étapes du Don de Sang</h1>
+        <p>
+            Un processus simple, sécurisé et rapide qui sauve des vies.
+            Découvrez les 7 étapes de votre parcours de donneur.
+        </p>
+    </section>
+
+    <!-- Timeline -->
+    <div class="timeline-container">
+        <div class="timeline-line"></div>
+
+        <!-- Étape 1 -->
+        <div class="step-item">
+            <div class="step-content">
+                <span class="step-number">1</span>
+                <h3 class="step-title">Inscription & Accueil</h3>
+                <p class="step-description">
+                    À votre arrivée, notre équipe vous accueille chaleureusement. Vous remplissez un formulaire
+                    d'inscription avec vos informations personnelles et votre historique médical.
+                </p>
+                <span class="step-duration">
+                    <i class="far fa-clock"></i> 5-10 minutes
+                </span>
+            </div>
+            <div class="step-icon-wrapper">
+                <div class="step-icon">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Étape 2 -->
+        <div class="step-item">
+            <div class="step-content">
+                <span class="step-number">2</span>
+                <h3 class="step-title">Questionnaire Médical</h3>
+                <p class="step-description">
+                    Vous répondez à un questionnaire confidentiel sur votre état de santé, vos antécédents médicaux,
+                    vos voyages récents et votre mode de vie. Ceci garantit la sécurité du receveur et du donneur.
+                </p>
+                <span class="step-duration">
+                    <i class="far fa-clock"></i> 10 minutes
+                </span>
+            </div>
+            <div class="step-icon-wrapper">
+                <div class="step-icon">
+                    <i class="fas fa-file-medical"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Étape 3 -->
+        <div class="step-item">
+            <div class="step-content">
+                <span class="step-number">3</span>
+                <h3 class="step-title">Entretien Pré-Don</h3>
+                <p class="step-description">
+                    Un professionnel de santé examine votre questionnaire avec vous, mesure votre tension artérielle,
+                    votre pouls et vérifie votre taux d'hémoglobine avec une micro-piqûre au doigt.
+                </p>
+                <span class="step-duration">
+                    <i class="far fa-clock"></i> 10-15 minutes
+                </span>
+            </div>
+            <div class="step-icon-wrapper">
+                <div class="step-icon">
+                    <i class="fas fa-user-md"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Étape 4 -->
+        <div class="step-item">
+            <div class="step-content">
+                <span class="step-number">4</span>
+                <h3 class="step-title">Préparation & Installation</h3>
+                <p class="step-description">
+                    Vous êtes installé confortablement sur un fauteuil inclinable. L'infirmier désinfecte la zone
+                    de prélèvement et vous explique le déroulement du don. Restez détendu et respirez normalement.
+                </p>
+                <span class="step-duration">
+                    <i class="far fa-clock"></i> 5 minutes
+                </span>
+            </div>
+            <div class="step-icon-wrapper">
+                <div class="step-icon">
+                    <i class="fas fa-procedures"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Étape 5 -->
+        <div class="step-item">
+            <div class="step-content">
+                <span class="step-number">5</span>
+                <h3 class="step-title">Le Prélèvement</h3>
+                <p class="step-description">
+                    Le prélèvement commence avec une légère piqûre. Environ 450 ml de sang sont collectés dans une
+                    poche stérile à usage unique. Vous pouvez discuter, lire ou vous détendre pendant ce temps.
+                </p>
+                <span class="step-duration">
+                    <i class="far fa-clock"></i> 8-10 minutes
+                </span>
+            </div>
+            <div class="step-icon-wrapper">
+                <div class="step-icon">
+                    <i class="fas fa-tint"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Étape 6 -->
+        <div class="step-item">
+            <div class="step-content">
+                <span class="step-number">6</span>
+                <h3 class="step-title">Collation & Repos</h3>
+                <p class="step-description">
+                    Après le don, vous vous reposez quelques minutes et profitez d'une collation offerte
+                    (jus, biscuits, fruits). C'est le moment de vous réhydrater et de reprendre vos forces.
+                </p>
+                <span class="step-duration">
+                    <i class="far fa-clock"></i> 10-20 minutes
+                </span>
+            </div>
+            <div class="step-icon-wrapper">
+                <div class="step-icon">
+                    <i class="fas fa-coffee"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Étape 7 -->
+        <div class="step-item">
+            <div class="step-content">
+                <span class="step-number">7</span>
+                <h3 class="step-title">Suivi & Remerciements</h3>
+                <p class="step-description">
+                    L'équipe s'assure que vous vous sentez bien avant de partir. Vous recevez votre carte de donneur
+                    et des conseils post-don. Merci pour votre geste généreux qui sauvera des vies !
+                </p>
+                <span class="step-duration">
+                    <i class="far fa-clock"></i> 5 minutes
+                </span>
+            </div>
+            <div class="step-icon-wrapper">
+                <div class="step-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Box - Conseils -->
+    <div class="info-box">
+        <h3><i class="fas fa-lightbulb"></i> Conseils Important Avant le Don</h3>
+        <ul>
+            <li>Buvez beaucoup d'eau dans les 24h précédant le don</li>
+            <li>Prenez un repas léger et équilibré 2-3 heures avant</li>
+            <li>Évitez les aliments gras le jour du don</li>
+            <li>Dormez suffisamment la nuit précédente (6-8h)</li>
+            <li>Apportez une pièce d'identité valide</li>
+            <li>Portez des vêtements confortables avec manches courtes</li>
+            <li>Évitez l'alcool 24h avant et après le don</li>
+        </ul>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+        <h2>🌟 Prêt à Sauver des Vies ?</h2>
+        <p>
+            Chaque don compte ! Rejoignez notre communauté de héros du quotidien.
+            Le processus complet prend environ 45 minutes à 1 heure.
+        </p>
+        <div class="cta-buttons">
+            <a href="index.html" class="cta-btn">
+                <i class="fas fa-calendar-check"></i> Prendre Rendez-vous
+            </a>
+            <a href="index.html" class="cta-btn secondary">
+                <i class="fas fa-hand-holding-heart"></i> Faire un Don
+            </a>
+            <a href="https://wa.me/212600000000" class="cta-btn secondary" target="_blank">
+                <i class="fab fa-whatsapp"></i> Questions ?
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scroll animation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.step-item').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(30px)';
+            item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(item);
+        });
+    </script>
+</body>
+
+</html>
